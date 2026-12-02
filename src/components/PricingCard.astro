@@ -1,0 +1,135 @@
+---
+import CheckMarkIcon from '@/assets/svg/check-mark.svg';
+import { createWhatsAppUrl } from '@/utils/whatsapp';
+
+interface Props {
+  category: string;
+  panelCount: string;
+  estimatedBill: string;
+  features: string[];
+  monthlyPrice: string;
+  cashPrice: string;
+  popular?: boolean;
+  animationClass?: string;
+}
+
+// timeline-view animate-zoom-in animate-range-rapid
+
+const {
+  category,
+  panelCount,
+  estimatedBill,
+  features,
+  monthlyPrice,
+  cashPrice,
+  popular = false,
+  animationClass,
+} = Astro.props;
+
+const whatsappUrl = createWhatsAppUrl(
+  `Hola, me interesa cotizar el plan ${category} de ${panelCount} paneles. ¿Me pueden dar más información?`,
+);
+---
+
+<article
+  class:list={[
+    'relative flex h-full flex-col border border-primary/16 transition-[transform,box-shadow,border-color] duration-200 ease-out hover:border-primary/35 hover:shadow-lg motion-safe:hover:-translate-y-1 motion-reduce:transition-none',
+    animationClass,
+  ]}
+>
+  {
+    popular && (
+      <span class='absolute top-0 right-0 z-10 bg-secondary px-3 py-1 text-[9px] leading-[13.5px] font-bold tracking-[0.9px] text-white uppercase'>
+        Más Popular
+      </span>
+    )
+  }
+
+  <div
+    class={`flex flex-1 flex-col p-7 lg:gap-[38px] ${popular ? 'bg-primary' : 'bg-white'}`}
+  >
+    <div class='flex flex-1 flex-col gap-1 pb-8'>
+      <span
+        class={`text-[10px] leading-3.75 font-normal tracking-[1px] ${popular ? 'text-accent' : 'text-text-secondary'}`}
+      >
+        {category}
+      </span>
+
+      <h3
+        class={`text-xl leading-7 font-bold tracking-[-0.5px] uppercase ${popular ? 'text-white' : 'text-primary'}`}
+      >
+        {panelCount} paneles
+      </h3>
+
+      <div
+        class={`flex flex-col border-b pt-1 pb-4 ${popular ? 'border-white/20' : 'border-primary/8'}`}
+      >
+        <span
+          class={`text-xs leading-4 font-normal ${popular ? 'text-white/70' : 'text-text-secondary'}`}
+        >
+          Recibo CFE estimado:
+        </span>
+        <span
+          class={`text-sm leading-5 font-semibold ${popular ? 'text-white' : 'text-text-heading'}`}
+        >
+          {estimatedBill}
+        </span>
+      </div>
+
+      <div class='flex flex-col gap-3 pt-5'>
+        {
+          features.map((feature) => (
+            <div class='flex flex-row items-center gap-x-2'>
+              <span
+                class={`h-1.5 w-1.5 shrink-0 ${popular ? 'bg-accent' : 'bg-primary'}`}
+              />
+              <p
+                class={`text-xs leading-4 font-normal tracking-normal ${popular ? 'text-white/90' : 'text-text-body'}`}
+              >
+                {feature}
+              </p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+
+    <div class='mt-auto flex flex-col gap-6'>
+      <div
+        class={`border-t pt-6 ${popular ? 'border-white/20' : 'border-primary/8'}`}
+      >
+        <span
+          class={`text-[10px] leading-3.75 font-normal tracking-[0.5px] uppercase ${popular ? 'text-white/70' : 'text-text-secondary'}`}
+        >
+          Mensualidad desde
+        </span>
+
+        <p
+          class={`${popular ? 'text-3xl leading-9 font-extrabold tracking-[-0.75px] text-accent' : 'text-2xl leading-8 font-bold tracking-[-0.6px] text-primary'}`}
+        >
+          {monthlyPrice}
+          <span
+            class={`pl-2 text-xs leading-4 font-normal tracking-[-0.6px] ${popular ? 'text-white/70' : 'text-text-secondary'}`}
+          >
+            /mes
+          </span>
+        </p>
+
+        <span
+          class={`pt-1 text-[11px] leading-[16.5px] font-normal ${popular ? 'text-white/80' : 'text-text-secondary'}`}
+        >
+          Contado: {cashPrice} MXN
+        </span>
+      </div>
+
+      <a
+        class={`border border-primary py-3 text-center leading-4 tracking-[0.6px] uppercase transition-[transform,box-shadow,background-color,color] duration-200 ease-out hover:shadow-md motion-safe:hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:transition-none ${popular ? 'bg-white text-base font-bold text-primary hover:bg-accent lg:text-xs' : 'text-xs font-semibold text-primary hover:bg-primary hover:text-white'}`}
+        href={whatsappUrl}
+        target='_blank'
+        rel='noopener noreferrer'
+      >
+        {popular ? 'Cotizar ahora' : 'Elegir plan'}
+      </a>
+    </div>
+  </div>
+</article>

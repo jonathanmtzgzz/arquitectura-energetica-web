@@ -1,0 +1,64 @@
+---
+interface Props {
+  code: string;
+  subTitle: string;
+  title: string;
+  description: string;
+  footer: string;
+  animationClass?: string;
+}
+
+// timeline-view animate-fade-in-right animate-range-rapid
+
+const { code, subTitle, title, description, footer, animationClass } =
+  Astro.props;
+---
+
+<article
+  class:list={[
+    'flex flex-col border border-primary/16 p-10 md:h-full md:p-12 transition-[box-shadow,border-color] duration-150 ease-out hover:border-primary/24 hover:shadow-sm motion-reduce:transition-none',
+    animationClass,
+  ]}
+>
+  <div class='flex flex-1 flex-col gap-2'>
+    <div class='flex flex-row items-center justify-between'>
+      <span class='text-[11px] leading-[16.5px] tracking-[1.1px] uppercase'>
+        {code}
+      </span>
+      <span class='text-primary'><slot name='icon' /></span>
+    </div>
+
+    <p class='mt-10'>
+      <span
+        class='text-[10px] leading-3.75 font-bold tracking-[1.8px] text-secondary uppercase'
+      >
+        {subTitle}
+      </span>
+    </p>
+
+    <h3
+      class='text-primary text-2xl leading-8 font-semibold tracking-[-0.6px] uppercase'
+    >
+      {title}
+    </h3>
+
+    <p class='pt-2'>
+      <span class='text-sm leading-[22.8px] font-light text-text-body'>
+        {description}
+      </span>
+    </p>
+  </div>
+
+  <div class='pt-10'>
+    <div
+      class='flex flex-row items-center gap-x-2 border-t border-border-divider pt-10'
+    >
+      <span class='h-2 w-2 bg-secondary'></span>
+      <span
+        class='text-[11px] leading-[16.5px] font-medium tracking-[0.55px] text-primary uppercase'
+      >
+        {footer}
+      </span>
+    </div>
+  </div>
+</article>

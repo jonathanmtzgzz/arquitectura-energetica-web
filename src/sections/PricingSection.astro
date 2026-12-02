@@ -1,0 +1,101 @@
+---
+import PricingCard from '@/components/PricingCard.astro';
+---
+
+<section class='border-b border-primary/8 bg-white py-28 md:py-36'>
+  <div class='flex flex-col gap-16 px-6 md:px-12 lg:px-16'>
+    <div
+      class='timeline-view animate-fade-in-up animate-range-gradual flex flex-col gap-8 border-b border-primary/16 pb-10 lg:grid lg:grid-cols-2 lg:items-center lg:gap-0'
+    >
+      <div class='flex flex-col gap-3'>
+        <span
+          class='text-[11px] leading-[16.5px] font-bold tracking-[1.98px] text-secondary uppercase'
+          >03 / Inversión transparente</span
+        >
+        <h2
+          class='text-3xl leading-9 font-light tracking-[-0.75px] text-primary uppercase md:w-lg md:text-[48px] md:leading-12 md:tracking-[-1.2px] lg:text-[48px] lg:leading-12 lg:tracking-[-1.2px]'
+        >
+          Planes de precios <span class='lg:font-bold'> a tu medida</span>
+        </h2>
+      </div>
+      <div>
+        <p
+          class='text-sm leading-[22.8px] font-light text-text-body md:w-md lg:justify-self-end'
+        >
+          Elige la configuración diseñada para el volumen de consumo de tu
+          inmueble. Retorno garantizado y financiamiento bancario flexible sin
+          letras chiquitas.
+        </p>
+      </div>
+    </div>
+
+    <div class='items-stretch md:grid md:grid-cols-2 lg:grid lg:grid-cols-5'>
+      <PricingCard
+        category='01 | Residencial'
+        panelCount={'4'}
+        estimatedBill='$1,500 - $2,000'
+        features={[
+          '2.58 kWp de capacidad',
+          'Ahorro estimado de $1,200/mes',
+          'Gestión total CFE',
+        ]}
+        monthlyPrice='$4,313'
+        cashPrice='$45,000'
+        animationClass='timeline-view animate-fade-in-up animate-range-[entry_0%_cover_28%]'
+      />
+      <PricingCard
+        category='02 | Intermedio'
+        panelCount={'6'}
+        estimatedBill='$2,000 - $3,000'
+        features={[
+          '3.87 kWp de capacidad',
+          'Inversor inteligente',
+          'Gestión total CFE',
+        ]}
+        monthlyPrice='$5,271'
+        cashPrice='$55,000'
+        animationClass='timeline-view animate-fade-in-up animate-range-[entry_8%_cover_36%]'
+      />
+      <PricingCard
+        category='03 | rendimiento óptimo'
+        panelCount={'8'}
+        estimatedBill='$3,000 - $4,000'
+        features={[
+          '5.16 kWp bifaciales',
+          'Monitoreo en tiempo real',
+          'Gestión total CFE',
+        ]}
+        monthlyPrice='$6,229'
+        cashPrice='$65,000'
+        popular
+        animationClass='timeline-view animate-fade-in-up animate-range-[entry_16%_cover_44%]'
+      />
+      <PricingCard
+        category='04 | Alto consumo'
+        panelCount={'10'}
+        estimatedBill='$4,000 - $5,500'
+        features={[
+          '6.45 kWp de potencia',
+          'Soporte prioritario',
+          'Gestión total CFE',
+        ]}
+        monthlyPrice='$7,667'
+        cashPrice='$80,000'
+        animationClass='timeline-view animate-fade-in-up animate-range-[entry_24%_cover_52%]'
+      />
+      <PricingCard
+        category='05 | Gran residencia'
+        panelCount={'12'}
+        estimatedBill='$5,500 - $7,000'
+        features={[
+          '7.74 kWp de potencia',
+          'Soporte prioritario',
+          'Gestión total CFE',
+        ]}
+        monthlyPrice='$8,625'
+        cashPrice='$90,000'
+        animationClass='timeline-view animate-fade-in-up animate-range-[entry_32%_cover_60%]'
+      />
+    </div>
+  </div>
+</section>

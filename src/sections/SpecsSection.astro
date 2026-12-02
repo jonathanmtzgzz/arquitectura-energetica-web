@@ -1,0 +1,68 @@
+---
+import SpecsCard from '@/components/SpecCard.astro';
+
+import MarkIcon from '@/assets/svg/mark.svg';
+import SolarPanelIcon from '@/assets/svg/solar-panel.svg';
+import ThunderIcon from '@/assets/svg/thunder.svg';
+---
+
+<section class='border-b border-primary/8 py-28 md:py-36 lg:py-36'>
+  <div class='flex flex-col gap-20 px-6 md:px-12 lg:px-16'>
+    <div
+      class='timeline-view animate-fade-in-up animate-range-gradual flex flex-col gap-8 border-b border-primary/16 pb-10 lg:grid lg:grid-cols-2 lg:items-center lg:gap-0'
+    >
+      <div class='flex flex-col gap-3'>
+        <span
+          class='text-xs leading-[16.5px] font-bold tracking-[1.98px] text-secondary uppercase'
+          >01 / Ingeniería & Vanguardia</span
+        >
+        <h2
+          class='w-85.5 text-3xl leading-9 font-light tracking-[-0.75px] text-primary uppercase md:w-90 md:text-[48px] md:leading-12 md:tracking-[-1.2px] lg:w-[455px]'
+        >
+          Espeficaciones <span class='lg:font-bold'>de alta gama</span>
+        </h2>
+      </div>
+      <div>
+        <p
+          class='text-sm leading-[22.8px] font-light text-text-body md:w-md lg:justify-self-end'
+        >
+          Selección tecnológica rigurosa de componentes certificados Tier-1 para
+          maximizar la cosecha de irradiación solar bajo cualquier condición
+          climática con pulcritud arquitectónica.
+        </p>
+      </div>
+    </div>
+    <div class='md:grid md:grid-cols-3 md:items-stretch'>
+      <SpecsCard
+        code='Spec // 01'
+        subTitle='Garantía estructural'
+        title='Sistema premium'
+        description='Sistema fotovoltaico de gama premium diseñado con tolerancias arquitectónicas exactas para máxima eficiencia y duración prolongada sobre cubiertas arquitectónicas.'
+        footer='25 años de producción garantizada'
+        animationClass='timeline-view animate-fade-in-up animate-range-[entry_0%_cover_30%]'
+      >
+        <MarkIcon slot='icon' />
+      </SpecsCard>
+      <SpecsCard
+        code='Spec // 02'
+        subTitle='Generación dual'
+        title='Paneles bifaciales'
+        description='Módulos Canadian Solar de 645 W con celdas de última generación, capturando energía directa por el frente y albedo por el reverso con alta ganancia bifacial.'
+        footer='Celdas n-type topcon'
+        animationClass='timeline-view animate-fade-in-up animate-range-[entry_10%_cover_40%]'
+      >
+        <SolarPanelIcon slot='icon' />
+      </SpecsCard>
+      <SpecsCard
+        code='Spec // 03'
+        subTitle='Control activo'
+        title='Inversor híbrido'
+        description='Inversor híbrido de grado industrial incluido para la gestión inteligente de flujos de energía y compatibilidad inmediata con bancos de baterías BESS.'
+        footer='Listos para el almacenamiento'
+        animationClass='timeline-view animate-fade-in-up animate-range-[entry_20%_cover_50%]'
+      >
+        <ThunderIcon slot='icon' />
+      </SpecsCard>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,60 @@
+---
+import BenefitCard from '@/components/BenefitCard.astro';
+---
+
+<section class='border-primary/8 bg-surface-subtle border-b py-28 md:py-36'>
+  <div class='flex flex-col gap-20 px-6 md:px-12 lg:px-16'>
+    <div
+      class='timeline-view animate-fade-in-up animate-range-gradual border-primary/16 flex flex-col gap-8 border-b pb-10 lg:grid lg:grid-cols-2 lg:items-center lg:gap-0'
+    >
+      <div class='flex flex-col gap-3'>
+        <span
+          class='text-secondary text-[11px] leading-[16.5px] font-bold tracking-[1.98px] uppercase'
+          >04 / Visión y patrimonio</span
+        >
+        <h2
+          class='text-primary text-3xl leading-9 font-light tracking-[0.75px] uppercase md:w-lg md:text-[48px] md:leading-12 md:tracking-[-1.2px] lg:text-[48px] lg:leading-12 lg:tracking-[-1.2px]'
+        >
+          Beneficios a <span class='lg:font-bold'> largo plazo</span>
+        </h2>
+      </div>
+      <div>
+        <p
+          class='text-text-body text-sm leading-[22.8px] font-light md:w-md lg:justify-self-end'
+        >
+          La energía solar no es un gasto, es un blindaje financiero ante la
+          inflación de tarifas y una inversión directa en el valor de tus bienes
+          raíces.
+        </p>
+      </div>
+    </div>
+    <div
+      class='flex flex-col items-stretch gap-8 md:grid md:grid-cols-3 md:gap-x-8'
+    >
+      <BenefitCard
+        code='01'
+        time='1-3'
+        title='Corto plazo'
+        description='Protección inmediata contra incrementos en tarifas de CFE y rápida recuperación de la inversión inicial a través del ahorro en el gasto corriente.'
+        footer='Ahorro inmediato de hasta 95%'
+        animationClass='timeline-view animate-fade-in-up animate-range-[entry_0%_cover_30%]'
+      />
+      <BenefitCard
+        code='02'
+        time='5-10'
+        title='Mediano plazo'
+        description='Ahorro acumulado sustancial de cientos de miles de pesos y aumento directo en la plusvalía de tu propiedad en el mercado inmobiliario.'
+        footer='Plusvalía patrimonial garantizada'
+        animationClass='timeline-view animate-fade-in-up animate-range-[entry_10%_cover_40%]'
+      />
+      <BenefitCard
+        code='03'
+        time='20-25'
+        title='Largo plazo'
+        description='Estabilidad e independencia económica total con energía limpia, con módulos que conservan más del 85% de su potencia nominal original.'
+        footer='Independencia energética sustentable'
+        animationClass='timeline-view animate-fade-in-up animate-range-[entry_20%_cover_50%]'
+      />
+    </div>
+  </div>
+</section>

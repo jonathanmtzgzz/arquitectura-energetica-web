@@ -1,0 +1,27 @@
+@import 'tailwindcss';
+@import 'tailwind-animations';
+
+
+@theme {
+  --color-primary: #074A39;
+  --color-secondary: #006B54;
+  --color-accent: #81D7B9;
+
+  --color-text-heading: #111827;
+  --color-text-body: #4E5953;
+  --color-text-secondary: #626F69;
+
+  --color-surface-subtle: #F8FAF8;
+  --color-surface-highlight: #EBF4F0;
+  --color-icon-service-bg: #E1E8FD;
+
+  --color-surface-dark: #05261E;
+  --color-text-on-dark: #D4D4D4;
+  --color-text-on-dark-muted: #A3A3A3;
+
+  --color-border-divider: #F5F5F5;
+}
+
+body {
+  font-family: 'Montserrat Variable', sans-serif;
+}

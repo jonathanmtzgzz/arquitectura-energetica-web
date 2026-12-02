@@ -1,0 +1,51 @@
+---
+interface Props {
+  rating?: string;
+  review: string;
+  reviewer: string;
+  location: string;
+  highlight: string;
+  animationClass?: string;
+}
+
+// timeline-view animate-fade-in-left animate-range-rapid
+
+const { review, reviewer, location, highlight, animationClass } = Astro.props;
+---
+
+<article
+  class:list={[
+    'border-primary/16 flex h-full flex-col border bg-white transition-[box-shadow,border-color] duration-150 ease-out hover:border-primary/24 hover:shadow-sm motion-reduce:transition-none',
+    animationClass,
+  ]}
+>
+  <div class='h-[224px] shrink-0'>
+    <span>img</span>
+  </div>
+
+  <div class='flex flex-1 flex-col p-8'>
+    <div class='flex-1 pb-8'>
+      <p class='text-text-body text-sm leading-[22.8px] italic'>
+        {review}
+      </p>
+    </div>
+
+    <div class='border-primary/8 mt-auto border-t pt-6'>
+      <h4
+        class='text-primary text-base leading-6 font-bold tracking-[-0.4px] uppercase'
+      >
+        {reviewer}
+      </h4>
+
+      <span class='text-text-secondary block pb-2 text-xs leading-4 font-normal'>
+        {location}
+      </span>
+
+      <span
+        class='bg-surface-highlight text-secondary inline-block w-fit px-2 py-1 text-[10px] leading-3.75 font-bold tracking-[0.5px] uppercase'
+      >
+        {highlight}
+      </span>
+    </div>
+  </div>
+</article>

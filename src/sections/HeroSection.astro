@@ -1,0 +1,110 @@
+---
+import StatItem from '@/components/StatItem.astro';
+import { createWhatsAppUrl } from '@/utils/whatsapp';
+
+const whatsappUrl = createWhatsAppUrl(
+  'Hola, me interesa cotizar un proyecto de energía solar residencial. ¿Me pueden orientar?',
+);
+---
+
+<section
+  class='border-primary/8 relative border-b pt-20 pb-28 md:pt-28 lg:pb-36'
+>
+  <div class='pointer-events-none absolute inset-0 z-0'>
+    <div class='bg-primary/8 absolute top-0 bottom-0 left-[27%] w-px'></div>
+    <div class='bg-primary/8 absolute top-0 bottom-0 left-[47%] w-px'></div>
+  </div>
+
+  <div class='relative z-10 flex flex-col gap-10 px-6 md:px-12 lg:px-16'>
+    <div
+      class='animate-fade-in-down animate-duration-700 border-primary/16 flex flex-row items-center gap-3 border-b pb-6 lg:pb-3'
+    >
+      <span class='bg-primary h-2 w-2'></span>
+      <span
+        class='text-primary pr-[63.67px] text-[11px] leading-[16.5px] font-semibold tracking-[1.98px] uppercase'
+        >Infraestructura fotovoltaica residencial</span
+      >
+    </div>
+    <div
+      class='flex flex-col gap-12 pt-6 lg:grid lg:grid-cols-2 lg:justify-between lg:gap-0'
+    >
+      <div
+        class='animate-slide-in-left animate-slide-distance-[3rem] animate-duration-1000 flex flex-col gap-3.5'
+      >
+        <p
+          class='text-primary text-xs leading-4 font-semibold tracking-[3px] uppercase'
+        >
+          Ingeniería solar • Generación distribuida
+        </p>
+        <h1
+          class='text-4xl leading-[37.8px] font-light tracking-[-0.9px] uppercase md:text-[72px] md:leading-18 md:tracking-[-1.8px] lg:max-w-[360px] lg:text-[72px] lg:leading-[72px] lg:tracking-[-1.8px]'
+        >
+          Arquitectura <span class='text-primary'>Energética</span>
+        </h1>
+      </div>
+      <div
+        class='animate-slide-in-right animate-slide-distance-[3rem] animate-duration-1000 animate-delay-200 lg:w-full lg:max-w-[341px] lg:justify-self-end'
+      >
+        <p class='pb-6'>
+          <span
+            class='border-primary border-l-2 pl-3 text-center text-lg leading-[29.3px] font-light md:text-[20px] md:leading-7 lg:text-left'
+            >Invierte una vez, ahorra por años.</span
+          >
+        </p>
+        <p
+          class='text-text-secondary text-xs leading-[19.5px] font-normal tracking-[0.6px] uppercase'
+        >
+          Integración fotovoltaica con rigor aequitectónico. Protege tu
+          patrimonio y reduce hasta el 95% de la factura eléctrica oficial.
+        </p>
+      </div>
+    </div>
+    <div
+      class='animate-zoom-in animate-duration-1000 animate-delay-200 bg-surface-dark relative isolate min-h-[320px] overflow-hidden pt-6 lg:col-span-2 lg:min-h-[400px] lg:pt-0'
+    >
+      <img
+        src=''
+        alt='Instalación de paneles solares en una vivienda'
+        class='absolute inset-0 -z-10 h-full w-full object-cover'
+        fetchpriority='high'
+      />
+
+      <div class='bg-surface-dark/65 absolute inset-0 -z-10'></div>
+
+      <div
+        class='flex h-full min-h-[320px] flex-col justify-end gap-6 p-6 md:flex-row md:items-end md:justify-between lg:min-h-[400px]'
+      >
+        <div class='flex flex-col gap-1'>
+          <p
+            class='text-[10px] leading-3.75 font-bold tracking-[2.5px] text-white/70 uppercase'
+          >
+            Impacto financiero directo
+          </p>
+
+          <p
+            class='w-73 text-2xl leading-8 font-light tracking-[-0.6px] text-white uppercase md:text-[36px] md:leading-10 md:tracking-[-0.9px] lg:w-[528px]'
+          >
+            Ahorra hasta el <span class='text-accent'>95%</span> en tu recibo de luz
+          </p>
+        </div>
+
+        <a
+          class='text-primary hover:bg-accent flex w-61 flex-row items-center bg-white px-8 py-3.5 text-xs leading-4 font-bold tracking-[1.92px] uppercase transition-[transform,box-shadow,background-color,color] duration-200 ease-out hover:shadow-md md:h-15 md:items-center md:justify-center motion-safe:hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:transition-none'
+          href={whatsappUrl}
+          target='_blank'
+          rel='noopener noreferrer'
+        >
+          Cotizar proyecto
+        </a>
+      </div>
+    </div>
+    <div
+      class='timeline-view animate-fade-in-up animate-range-moderate border-primary/8 grid grid-cols-2 gap-6 border-t pt-10 md:grid-cols-4'
+    >
+      <StatItem title='Módulos Solares' value='Canadian Solar 645W' />
+      <StatItem title='Eficiencia célula' value='Bifacial Tier-1' />
+      <StatItem title='Normativa vigente' value='NOM-001-SEDE/CFE' />
+      <StatItem title='Retorno de capital' value='Desde 2.8 Años' />
+    </div>
+  </div>
+</section>

@@ -1,0 +1,119 @@
+---
+const currentYear = new Date().getFullYear();
+
+import { BUSINESS_PHONE } from '@/utils/whatsapp';
+
+import PhoneIcon from '@/assets/svg/phone.svg';
+import EmailIcon from '@/assets/svg/email.svg';
+import LocationIcon from '@/assets/svg/location.svg';
+import InstagramIcon from '@/assets/svg/instagram.svg';
+import TiktokIcon from '@/assets/svg/tiktok.svg';
+import FacebookIcon from '@/assets/svg/facebook.svg';
+import Social from '@/components/Social.astro';
+---
+
+<section class='bg-surface-dark pt-24 pb-16'>
+  <div class='flex flex-col px-6 md:px-[48px] lg:px-16'>
+    <div
+      class='grid grid-cols-1 gap-12 border-b border-white/10 pb-16 md:grid-cols-2 md:gap-x-15 md:gap-y-12 lg:grid-cols-12 lg:gap-x-12'
+    >
+      <div class='flex min-w-0 flex-col gap-6 md:col-span-2 lg:col-span-5'>
+        <span
+          class='text-xs leading-4 font-bold tracking-[2.64px] text-white uppercase'
+        >
+          Arquitectura Energética
+        </span>
+
+        <p
+          class='text-text-on-dark w-full max-w-96 text-xs leading-[19.5px] font-light'
+        >
+          Ingeniería e infraestructura solar diseñada con rigor arquitectónico.
+          Sostenibilidad, eficiencia y rentabilidad para proyectos residenciales
+          e industriales.
+        </p>
+
+        <p
+          class='border-accent/30 flex w-fit flex-row items-center gap-2 border px-3 py-1.5'
+        >
+          <span class='bg-accent h-1.5 w-1.5'></span>
+          <span
+            class='text-accent text-[10px] leading-3.75 font-normal tracking-[1px] uppercase'
+          >
+            Disponibilidad inmediata {currentYear}
+          </span>
+        </p>
+      </div>
+
+      <div class='flex min-w-0 flex-col gap-6 md:col-span-1 lg:col-span-3'>
+        <span
+          class='text-accent text-xs leading-[16.5px] font-normal tracking-[1.1px] uppercase'
+        >
+          Soluciones
+        </span>
+
+        <div
+          class='text-text-on-dark flex flex-col gap-2.5 text-xs leading-4 font-light'
+        >
+          <span>Generación Distribuida</span>
+          <span>Auditoría Fotovoltaica</span>
+          <span>Sistemas Híbridos y BESS</span>
+          <span>Integración Arquitectónica</span>
+        </div>
+      </div>
+
+      <div class='flex min-w-0 flex-col gap-6 md:col-span-1 lg:col-span-4'>
+        <span
+          class='text-accent text-xs leading-[16.5px] font-normal tracking-[1.1px] uppercase'
+        >
+          Contacto directo
+        </span>
+
+        <div class='flex flex-col gap-3'>
+          <div class='flex flex-row gap-3'>
+            <span class='text-accent'><PhoneIcon /></span>
+            <a
+              class='text-text-on-dark text-xs leading-4 font-light'
+              href={`tel:${BUSINESS_PHONE}`}
+            >
+              81-34-09-78-47
+            </a>
+          </div>
+
+          <div class='flex flex-row gap-3'>
+            <span class='text-accent'><EmailIcon /></span>
+            <a
+              class='text-text-on-dark text-xs leading-4 font-light'
+              href='mailto:ventas@arquitecturaenergetica.com'
+            >
+              ventas@arquitecturaenergetica.com
+            </a>
+          </div>
+
+          <div class='flex flex-row gap-3'>
+            <span class='text-accent'><LocationIcon /></span>
+            <span class='text-text-on-dark text-xs leading-4 font-light'>
+              José Timoteo Rosales 4011, Niño Artillero, 64280, Monterrey, N.L.
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div
+      class='grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 pt-10 pb-4'
+    >
+      <span class='text-text-on-dark-muted text-xs leading-[16.5px] font-light'>
+        © {currentYear} Arquitectura Energética S.A. de C.V. Todos los derechos reservados.
+      </span>
+
+      <nav aria-label='Redes sociales' class='flex items-center gap-4'>
+        <Social href=''>
+          <FacebookIcon class='h-5 w-5' aria-hidden='true' />
+        </Social>
+        <Social href=''>
+          <InstagramIcon class='h-5 w-5' aria-hidden='true' />
+        </Social>
+      </nav>
+    </div>
+  </div>
+</section>
